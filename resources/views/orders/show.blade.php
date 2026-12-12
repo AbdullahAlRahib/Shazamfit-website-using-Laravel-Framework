@@ -11,12 +11,12 @@
 </div>
 
     @php
-    $statusColors = ['pending'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
+    $statusColors = ['confirmed'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
     @endphp
 
     {{-- Tracking Timeline --}}
     @php
-        $steps = ['pending' => 'Order Placed', 'processing' => 'Processing', 'shipped' => 'Shipped', 'delivered' => 'Delivered'];
+        $steps = ['confirmed' => 'Order Confirmed', 'processing' => 'Processing', 'shipped' => 'Shipped', 'delivered' => 'Delivered'];
         $stepKeys = array_keys($steps);
         $currentIndex = array_search($order->status, $stepKeys);
     @endphp
@@ -116,7 +116,7 @@
             <div class="card-dark p-4 mb-4">
                 <h6 style="font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:1px" class="mb-3">Order Status</h6>
                 <div class="mb-2">
-                    <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }} me-2" style="font-size:.85rem;padding:.4em .7em">{{ ucfirst($order->status) }}</span>
+                    <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }} me-2" style="font-size:.85rem;padding:.4em .7em">{{ $order->status_label }}</span>
                 </div>
                 <div class="text-muted small mb-3">
                     <span class="badge {{ $order->payment_status === 'paid' ? 'bg-success' : ($order->payment_status === 'refunded' ? 'bg-warning' : 'bg-secondary') }}" style="font-size:.8rem">

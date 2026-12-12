@@ -15,7 +15,7 @@ class CancelOrderController extends Controller
         $userId = Auth::id();
 
         $cancellableOrders = Order::where('user_id', $userId)
-            ->whereNotIn('status', ['delivered', 'cancelled'])
+            ->where('status', 'confirmed')
             ->where('cancel_status', 'none')
             ->latest()
             ->get();

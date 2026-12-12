@@ -9,7 +9,7 @@
     </div>
     @if($pendingCount > 0)
     <span class="badge bg-warning text-dark" style="font-size:.85rem;padding:.5em .9em">
-        <i class="bi bi-clock me-1"></i>{{ $pendingCount }} Pending
+        <i class="bi bi-clock me-1"></i>{{ $pendingCount }} Order Confirmed
     </span>
     @endif
 </div>
@@ -23,8 +23,8 @@
         <div class="col-md-3">
             <select name="status" class="form-select">
                 <option value="">All Statuses</option>
-                @foreach(['pending','processing','shipped','delivered','cancelled'] as $s)
-                <option value="{{ $s }}" {{ request('status') === $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>
+                @foreach(['confirmed','processing','shipped','delivered','cancelled'] as $s)
+                <option value="{{ $s }}" {{ request('status') === $s ? 'selected' : '' }}>{{ \App\Models\Order::STATUS_LABELS[$s] ?? ucfirst($s) }}</option>
                 @endforeach
             </select>
         </div>
@@ -54,7 +54,7 @@
             <tbody>
                 @forelse($orders as $order)
                 @php
-                $statusColors = ['pending'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
+                $statusColors = ['confirmed'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
                 @endphp
                 <tr>
                     <td><span style="color:var(--gold);font-weight:700;font-size:.85rem">{{ $order->order_number }}</span></td>
@@ -73,7 +73,7 @@
                         <span class="badge {{ $order->payment_status === 'paid' ? 'bg-success' : ($order->payment_status === 'refunded' ? 'bg-warning' : 'bg-secondary') }}" style="font-size:.7rem">{{ ucfirst($order->payment_status) }}</span>
                     </td>
                     <td>
-                        <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }}">{{ ucfirst($order->status) }}</span>
+                        <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }}">{{ $order->status_label }}</span>
                     </td>
                     <td><span class="text-muted small">{{ $order->created_at->format('d M Y') }}</span></td>
                     <td>

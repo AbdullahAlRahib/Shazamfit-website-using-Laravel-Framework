@@ -47,10 +47,6 @@
                             Login with Google
                         </a>
                     </button>
-
-                    <a href="{{ route('login.phone') }}" class="btn btn-outline-danger w-100">
-                        <i class="bi bi-phone me-2"></i>Login with Phone (OTP)
-                    </a>
                 </form>
             </div>
         </div>

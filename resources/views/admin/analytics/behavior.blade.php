@@ -64,6 +64,7 @@
     </div>
 </div>
 
+<!-- 
 <div class="row g-3">
     {{-- SESSION REPLAY SUMMARY (proxy: most-viewed product pages) --}}
     <div class="col-lg-6">
@@ -83,7 +84,7 @@
             @endforelse
         </div>
     </div>
-
+-->
     {{-- CHURN RISK --}}
     <div class="col-lg-6">
         <div class="card-dark h-100">
@@ -97,7 +98,7 @@
                         @forelse($churnRisk as $customer)
                         <tr>
                             <td>
-                                <a href="{{ route('admin.customers.show', $customer) }}" class="text-white text-decoration-none small fw-600">{{ $customer->name }}</a>
+                                <a href="{{ route('admin.customers.show', $customer) }}" class="fw-600">{{ $customer->name }}</a>
                             </td>
                             <td class="text-muted small">{{ \Carbon\Carbon::parse($customer->last_order_at)->format('d M Y') }}</td>
                             <td><span class="badge bg-danger">{{ \Carbon\Carbon::parse($customer->last_order_at)->diffInDays(now()) }}d</span></td>
@@ -112,7 +113,7 @@
         </div>
     </div>
 </div>
-
+<!--   text-white text-decoration-none small fw-600   -->
 <style>
     .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
     .stat-value { font-size: 1.8rem; font-weight: 800; color: #fff; }

@@ -127,7 +127,7 @@ class ChatBotService
         }
 
         $statusLabels = [
-            'pending'    => 'Pending — কনফার্মেশনের অপেক্ষায়',
+            'confirmed'  => 'Order Confirmed — অর্ডার কনফার্ম হয়েছে',
             'processing' => 'Processing — প্যাক করা হচ্ছে',
             'shipped'    => 'Shipped — কুরিয়ারে পাঠানো হয়েছে',
             'delivered'  => 'Delivered — ডেলিভারি সম্পন্ন হয়েছে',

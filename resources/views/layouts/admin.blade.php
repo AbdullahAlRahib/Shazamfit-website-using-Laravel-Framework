@@ -187,13 +187,13 @@
     <nav class="nav flex-column">
         <a class="nav-link {{ request()->routeIs('admin.orders*') && !request('status') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">
             <i class="bi bi-bag"></i> All Orders
-            @php $pendingCnt = \App\Models\Order::where('status','pending')->count(); @endphp
+            @php $pendingCnt = \App\Models\Order::where('status','confirmed')->count(); @endphp
             @if($pendingCnt > 0)
             <span class="badge bg-danger ms-auto" style="font-size:.65rem">{{ $pendingCnt }}</span>
             @endif
         </a>
-        <a class="nav-link {{ request()->routeIs('admin.orders.index') && request('status')=='pending' ? 'active' : '' }}" href="{{ route('admin.orders.index', ['status'=>'pending']) }}">
-            <i class="bi bi-clock"></i> Pending
+        <a class="nav-link {{ request()->routeIs('admin.orders.index') && request('status')=='confirmed' ? 'active' : '' }}" href="{{ route('admin.orders.index', ['status'=>'confirmed']) }}">
+            <i class="bi bi-clock"></i> Order Confirmed
         </a>
     </nav>
 

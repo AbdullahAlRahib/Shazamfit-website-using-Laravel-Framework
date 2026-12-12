@@ -23,7 +23,7 @@
                 <option value="">— Choose an order —</option>
                 @foreach($cancellableOrders as $order)
                 <option value="{{ $order->id }}" {{ old('order_id') == $order->id ? 'selected' : '' }}>
-                    {{ $order->order_number }} — ৳{{ number_format($order->total_amount) }} — {{ ucfirst($order->status) }} ({{ $order->created_at->format('d M Y') }})
+                    {{ $order->order_number }} — ৳{{ number_format($order->total_amount) }} — {{ $order->status_label }} ({{ $order->created_at->format('d M Y') }})
                 </option>
                 @endforeach
             </select>

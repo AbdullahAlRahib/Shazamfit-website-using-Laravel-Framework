@@ -7,7 +7,6 @@ use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Auth\PhoneLoginController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
@@ -63,12 +62,3 @@ Route::middleware('auth')->group(function () {
 Route::get('otp/verify', [RegisteredUserController::class, 'showOtp'])->name('otp.verify');
 Route::post('otp/verify', [RegisteredUserController::class, 'verifyOtp']);
 Route::post('otp/resend', [RegisteredUserController::class, 'resendOtp'])->name('otp.resend');
-
-// Login with Phone + SMS OTP (Twilio) — additional login option alongside email/password
-Route::middleware('guest')->group(function () {
-    Route::get('login/phone', [PhoneLoginController::class, 'create'])->name('login.phone');
-    Route::post('login/phone/send-otp', [PhoneLoginController::class, 'sendOtp'])->name('login.phone.send');
-    Route::get('login/phone/verify', [PhoneLoginController::class, 'showVerify'])->name('login.phone.verify');
-    Route::post('login/phone/verify', [PhoneLoginController::class, 'verifyOtp']);
-    Route::post('login/phone/resend', [PhoneLoginController::class, 'resendOtp'])->name('login.phone.resend');
-});

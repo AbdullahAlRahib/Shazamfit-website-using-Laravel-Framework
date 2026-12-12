@@ -264,7 +264,6 @@ class OrderController extends Controller
 
         $order->update([
             'payment_status' => 'paid',
-            'status'         => 'processing',
             'transaction_id' => $request->input('bank_tran_id') ?? $tranId,
         ]);
 
@@ -310,7 +309,6 @@ class OrderController extends Controller
         if ($request->input('status') === 'VALID') {
             $order->update([
                 'payment_status' => 'paid',
-                'status'         => 'processing',
                 'transaction_id' => $request->input('bank_tran_id'),
             ]);
         }

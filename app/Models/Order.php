@@ -52,8 +52,22 @@ class Order extends Model
         return $this->hasMany(Review::class);
     }
 
+    public const STATUS_LABELS = [
+        'confirmed'  => 'Order Confirmed',
+        'processing' => 'Processing',
+        'shipped'    => 'Shipped',
+        'delivered'  => 'Delivered',
+        'cancelled'  => 'Cancelled',
+    ];
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUS_LABELS[$this->status] ?? ucfirst((string) $this->status);
+    }
+
+    /** A customer can cancel only while the order is still "Order Confirmed" (before processing starts). */
     public function isCancellable(): bool
     {
-        return !in_array($this->status, ['delivered', 'cancelled']) && $this->cancel_status === 'none';
+        return $this->status === 'confirmed' && $this->cancel_status === 'none';
     }
 }

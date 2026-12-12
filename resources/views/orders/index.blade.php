@@ -10,7 +10,7 @@
     <div class="card-dark">
         @foreach($orders as $order)
         @php
-        $statusColors = ['pending'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
+        $statusColors = ['confirmed'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
         @endphp
         <div class="p-4 {{ !$loop->last ? 'border-bottom border-secondary' : '' }}">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
@@ -24,7 +24,7 @@
                 <div class="text-end">
                     <div class="price-tag mb-1">৳{{ number_format($order->total_amount) }}</div>
                     <div class="d-flex gap-1 justify-content-end flex-wrap">
-                        <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }}" style="font-size:.78rem">{{ ucfirst($order->status) }}</span>
+                        <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }}" style="font-size:.78rem">{{ $order->status_label }}</span>
                         <span class="badge {{ $order->payment_status === 'paid' ? 'bg-success' : ($order->payment_status === 'refunded' ? 'bg-warning' : 'bg-secondary') }}" style="font-size:.78rem">{{ ucfirst($order->payment_status) }}</span>
                     </div>
                     <div class="text-muted small mt-1">via {{ str_replace('_', ' ', ucfirst($order->payment_method)) }}</div>

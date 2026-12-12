@@ -128,6 +128,35 @@ class ChatController extends Controller
         ]);
     }
 
+    /**
+     * Customer clicks "Back to Assistant" — returns a live chat to the bot,
+     * so the quick-reply options work again.
+     */
+    public function backToBot(Request $request)
+    {
+        $session = $this->currentSession($request);
+
+        if ($session->status === 'live') {
+            $session->update(['status' => 'bot', 'bot_context' => null]);
+        }
+
+        $systemMessage = ChatMessage::create([
+            'chat_session_id' => $session->id,
+            'sender_type'     => 'bot',
+            'message'         => 'আপনি আবার আমাদের Assistant-এর সাথে কথা বলছেন। নিচের অপশন থেকে বেছে নিন, অথবা আপনার প্রশ্ন লিখুন। Admin-এর সাথে কথা বলতে চাইলে "Talk to Admin" চাপুন।',
+        ]);
+
+        $session->update(['last_message_at' => now()]);
+
+        return response()->json([
+            'session' => [
+                'id'     => $session->id,
+                'status' => $session->fresh()->status,
+            ],
+            'messages' => [$this->formatMessage($systemMessage)],
+        ]);
+    }
+
     protected function formatMessage(ChatMessage $message): array
     {
         return [

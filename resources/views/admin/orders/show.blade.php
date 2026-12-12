@@ -11,7 +11,7 @@
 </div>
 
 @php
-$statusColors = ['pending'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
+$statusColors = ['confirmed'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-primary','delivered'=>'bg-success','cancelled'=>'bg-danger'];
 @endphp
 
 <div class="row g-4">
@@ -96,8 +96,8 @@ $statusColors = ['pending'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-
                 <div class="mb-3">
                     <label class="form-label">Order Status</label>
                     <select name="status" class="form-select">
-                        @foreach(['pending','processing','shipped','delivered','cancelled'] as $s)
-                        <option value="{{ $s }}" {{ $order->status === $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>
+                        @foreach(['confirmed','processing','shipped','delivered','cancelled'] as $s)
+                        <option value="{{ $s }}" {{ $order->status === $s ? 'selected' : '' }}>{{ \App\Models\Order::STATUS_LABELS[$s] ?? ucfirst($s) }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -120,7 +120,7 @@ $statusColors = ['pending'=>'bg-warning','processing'=>'bg-info','shipped'=>'bg-
             <h6 style="font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:1px" class="mb-3">Order Info</h6>
             <div class="mb-2">
                 <div class="text-muted small">Status</div>
-                <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }} mt-1">{{ ucfirst($order->status) }}</span>
+                <span class="badge {{ $statusColors[$order->status] ?? 'bg-secondary' }} mt-1">{{ $order->status_label }}</span>
             </div>
             <div class="mb-2">
                 <div class="text-muted small">Payment</div>

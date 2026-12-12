@@ -181,6 +181,7 @@ Route::get('/chat/open', [ChatController::class, 'open'])->name('chat.open');
 Route::get('/chat/poll', [ChatController::class, 'poll'])->name('chat.poll');
 Route::post('/chat/send', [ChatController::class, 'send'])->name('chat.send');
 Route::post('/chat/talk-to-admin', [ChatController::class, 'talkToAdmin'])->name('chat.talk-to-admin');
+Route::post('/chat/back-to-bot', [ChatController::class, 'backToBot'])->name('chat.back-to-bot');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/chat', [AdminChatController::class, 'index'])->name('chat.index');

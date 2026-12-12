@@ -19,7 +19,7 @@ class OrderStatusUpdated extends Notification
     public function toArray(object $notifiable): array
     {
         $messages = [
-            'pending'    => 'Your order is being reviewed.',
+            'confirmed'  => 'Your order has been confirmed.',
             'processing' => 'Your order is now being processed.',
             'shipped'    => 'Your order has been shipped and is on its way!',
             'delivered'  => 'Your order has been delivered. Enjoy!',

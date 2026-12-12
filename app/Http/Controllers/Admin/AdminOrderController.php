@@ -26,7 +26,7 @@ class AdminOrderController extends Controller
         }
 
         $orders = $query->paginate(15)->withQueryString();
-        $pendingCount = Order::where('status', 'pending')->count();
+        $pendingCount = Order::where('status', 'confirmed')->count();
 
         return view('admin.orders.index', compact('orders', 'pendingCount'));
     }
@@ -40,7 +40,7 @@ class AdminOrderController extends Controller
     public function updateStatus(Request $request, Order $order)
     {
         $request->validate([
-            'status'         => 'required|in:pending,processing,shipped,delivered,cancelled',
+            'status'         => 'required|in:confirmed,processing,shipped,delivered,cancelled',
             'payment_status' => 'required|in:unpaid,paid,refunded',
         ]);
 

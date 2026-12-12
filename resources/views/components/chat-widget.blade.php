@@ -25,6 +25,11 @@
         <button type="button" class="szf-chat-admin-btn" onclick="szfChatTalkToAdmin()">👨‍💼 Talk to Admin</button>
     </div>
 
+    <div class="szf-chat-live" id="szfChatLive" style="display:none">
+        <span>You are chatting with our team.</span>
+        <button type="button" onclick="szfChatBackToBot()">🤖 Back to Assistant</button>
+    </div>
+
     <form class="szf-chat-input" id="szfChatForm">
         <input type="text" id="szfChatInput" placeholder="Type here..." autocomplete="off">
         <button type="submit"><i class="bi bi-send-fill"></i></button>
@@ -75,6 +80,12 @@
     }
     .szf-chat-quick button:hover { border-color: var(--primary, #E8000D); color: #fff; }
     .szf-chat-quick .szf-chat-admin-btn { background: var(--primary, #E8000D); color: #fff; border-color: var(--primary, #E8000D); font-weight: 600; }
+    .szf-chat-live { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #0d0d0d; border-top: 1px solid #1e1e1e; font-size: .72rem; color: #999; }
+    .szf-chat-live button {
+        background: #1a1a1a; color: #ddd; border: 1px solid #2a2a2a; border-radius: 14px;
+        font-size: .72rem; padding: 5px 10px; cursor: pointer; transition: all .15s; white-space: nowrap;
+    }
+    .szf-chat-live button:hover { border-color: var(--primary, #E8000D); color: #fff; }
     .szf-chat-input { display: flex; border-top: 1px solid #1e1e1e; }
     .szf-chat-input input {
         flex: 1; background: #151515; border: none; color: #fff; padding: 12px 14px; font-size: .85rem; outline: none;
@@ -141,15 +152,19 @@
     function setStatus(status) {
         const label = document.getElementById('szfChatStatusLabel');
         const quick = document.getElementById('szfChatQuick');
+        const liveBar = document.getElementById('szfChatLive');
         if (status === 'live') {
             label.textContent = '👨‍💼 Connected to Admin';
             quick.style.display = 'none';
+            liveBar.style.display = 'flex';
         } else if (status === 'resolved') {
             label.textContent = '✅ Resolved';
             quick.style.display = 'none';
+            liveBar.style.display = 'none';
         } else {
             label.textContent = '🟢 Online';
             quick.style.display = 'flex';
+            liveBar.style.display = 'none';
         }
     }
 
@@ -184,6 +199,13 @@
 
     window.szfChatTalkToAdmin = async function () {
         const data = await szfApi('{{ route("chat.talk-to-admin") }}', { method: 'POST' });
+        data.messages.forEach(renderMessage);
+        setStatus(data.session.status);
+        scrollToBottom();
+    };
+
+    window.szfChatBackToBot = async function () {
+        const data = await szfApi('{{ route("chat.back-to-bot") }}', { method: 'POST' });
         data.messages.forEach(renderMessage);
         setStatus(data.session.status);
         scrollToBottom();
